@@ -22,12 +22,7 @@ from custom_components.combined_energy.storage import ReadingsStore
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.event import async_track_time_interval
-from homeassistant.helpers.update_coordinator import (
-    UNDEFINED,
-    DataUpdateCoordinator,
-    UndefinedType,
-    UpdateFailed,
-)
+from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 
 class CombinedEnergyReadingsCoordinator(DataUpdateCoordinator[Readings]):
@@ -38,7 +33,7 @@ class CombinedEnergyReadingsCoordinator(DataUpdateCoordinator[Readings]):
         hass: HomeAssistant,
         client: MqttBridgeClient,
         readings_store: ReadingsStore,
-        config_entry: ConfigEntry | None | UndefinedType = UNDEFINED,
+        config_entry: ConfigEntry | None,
     ) -> None:
         """Initialize readings coordinator."""
         super().__init__(
@@ -140,7 +135,7 @@ class CombinedEnergyIntelCoordinator(DataUpdateCoordinator[Intel]):
         self,
         hass: HomeAssistant,
         client: MqttBridgeClient,
-        config_entry: ConfigEntry | None | UndefinedType = UNDEFINED,
+        config_entry: ConfigEntry | None,
     ) -> None:
         """Initialize intel coordinator."""
         super().__init__(
